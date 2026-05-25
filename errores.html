@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora de Errores - ISC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container py-5">
+    <div class="card shadow p-4 mx-auto" style="max-width: 500px;">
+        <h3 class="text-center mb-4">Calculadora de Errores (JS)</h3>
+        
+        <div class="mb-3">
+            <label class="form-label">Valor Real (V):</label>
+            <input type="number" id="real" class="form-control" value="10">
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label">Valor Aproximado (Vn):</label>
+            <input type="number" id="aprox" class="form-control" value="9.5">
+        </div>
+        
+        <button onclick="calcular()" class="btn btn-primary w-100">Calcular Errores</button>
+
+        <div id="resultados" class="mt-4 d-none">
+            <h5>Resultados:</h5>
+            <p>Error Absoluto (Ea): <strong id="ea"></strong></p>
+            <p>Error Relativo (Er): <strong id="er"></strong></p>
+            <p>Error Porcentual (Ep): <strong id="ep"></strong></p>
+            <div id="status" class="alert mt-2"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+function calcular() {
+    // 1. Obtener valores
+    const vReal = parseFloat(document.getElementById('real').value);
+    const vAprox = parseFloat(document.getElementById('aprox').value);
+    
+    // 2. Lógica de Métodos Numéricos
+    const ea = Math.abs(vReal - vAprox);
+    let er = 0;
+    let ep = 0;
+
+    if (vReal !== 0) {
+        er = ea / Math.abs(vReal);
+        ep = er * 100;
+    }
+
+    // 3. Mostrar resultados en la interfaz
+    document.getElementById('resultados').classList.remove('d-none');
+    document.getElementById('ea').innerText = ea.toFixed(6);
+    document.getElementById('er').innerText = er.toFixed(6);
+    document.getElementById('ep').innerText = ep.toFixed(4) + "%";
+
+    // 4. Diagnóstico de Ingeniería
+    const statusDiv = document.getElementById('status');
+    statusDiv.className = "alert mt-2 "; // Limpiar clases
+    
+    if (ep < 1) {
+        statusDiv.innerText = "🟢 Cálculo Altamente Confiable";
+        statusDiv.classList.add("alert-success");
+    } else if (ep <= 5) {
+        statusDiv.innerText = "🟡 Error Aceptable para Ingeniería";
+        statusDiv.classList.add("alert-warning");
+    } else {
+        statusDiv.innerText = "🔴 Error Crítico - Requiere Revisión";
+        statusDiv.classList.add("alert-danger");
+    }
+}
+</script>
+
+</body>
+</html>
